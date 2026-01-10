@@ -12,7 +12,7 @@ To solve this issue, this software will take a list of models (and their details
 ## **Running**
 
 You must have Go installed
-Create `input.yaml` with what format seen below in your current working directory.
+Create `input.yaml`/`input.yml` with what format seen below in your current working directory.
 Then run:
 
 ```bash
@@ -21,11 +21,11 @@ go run main.go
 task run
 ```
 
-This will create `output/config.yaml` from the `input.yaml`.
+This will create `output/config.yaml` from the `input.yaml`/`input.yml` file.
 
 ## Input Format
 
-`input.yaml`:
+`input.yaml`/`input.yml`:
 
 ```yaml
 providers:

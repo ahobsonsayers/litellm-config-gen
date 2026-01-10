@@ -41,4 +41,5 @@ scratch/
 .secrets
 *.secrets
 input.yaml
+input.yml
 scratch*

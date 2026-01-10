@@ -31,12 +31,25 @@ type Model struct {
 }
 
 func main() {
-	data, err := os.ReadFile("input.yaml")
+	// Try to read input.yaml first, then input.yml
+	var data []byte
+	var err error
+	
+	// Try input.yaml first
+	data, err = os.ReadFile("input.yaml")
 	if err != nil {
 		if os.IsNotExist(err) {
-			log.Fatal("input.yaml not found. Please create it with the required structure.")
+			// Try input.yml if input.yaml doesn't exist
+			data, err = os.ReadFile("input.yml")
+			if err != nil {
+				if os.IsNotExist(err) {
+					log.Fatal("Neither input.yaml nor input.yml found. Please create one with the required structure.")
+				}
+				log.Fatal(err)
+			}
+		} else {
+			log.Fatal(err)
 		}
-		log.Fatal(err)
 	}
 
 	var config Config
