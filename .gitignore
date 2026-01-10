@@ -1,0 +1,44 @@
+# -----------------------------------------------------------------
+# Go gitignore
+# https://github.com/github/gitignore/blob/main/Go.gitignore
+# -----------------------------------------------------------------
+
+# Binaries for programs and plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binary, built with `go test -c`
+*.test
+
+# Output of the go coverage tool, specifically when used with LiteIDE
+*.out
+
+# Dependency directories (unnecessary)
+vendor/
+
+# Go workspace file
+go.work
+
+# Output directory
+output/
+
+# Local go mod vendor ignore
+vendor/
+
+# Ignore certain directories
+bin/
+build/
+output/
+scratch/
+
+# Ignore certain files
+*.DS_Store
+.~lock*
+.env
+.secrets
+*.secrets
+input.yaml
+scratch*

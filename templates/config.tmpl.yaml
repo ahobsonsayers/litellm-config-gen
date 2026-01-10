@@ -1,0 +1,20 @@
+litellm_settings:
+  drop_params: true
+
+model_list:
+{{- range $providerName, $provider := .Providers }}
+  # ---------------------------------------------------------
+  # {{ $providerName }}
+{{- range $apiKey := $provider.APIKeys }}
+  # ---------------------------------------------------------
+{{- range $model := $provider.Models }}
+
+  - model_name: {{ $model.ID }}
+    litellm_params:
+      model: {{ $providerName }}/{{ $model.Name }}
+      api_key: {{ $apiKey }}
+      rpm: {{ $model.RPM }}
+      tpm: {{ $model.TPM }}
+{{- end }}
+{{ end }}
+{{ end }}
