@@ -4,13 +4,13 @@ A very lightweight tool to generate a LiteLLM config from a combination of model
 
 ## **Motivation**
 
-For certain LLM providers, I have multiple API keys (with access to the same models) that I would like to rotate through/load balance between.
+For certain LLM providers, I have multiple API keys (with access to the same models) that I would like to rotate through/loadbalance between.
 
-To set up all of these API keys for each of the models I want to use so that LiteLLM will load balance between them, I have to manually specify the same model config entry many times, each time with each of the API keys.
+Currently, to set up all of the API keys for each of the models so that LiteLLM will loadbalance between them, I have to manually specify the same model config entry many times, each time with a different API key.
 
-This is very tedious and prone to error—for 4 models, with 4 API keys, I have to specify the same (slightly different) config entry 16 times 😞
+This is very tedious and prone to error. For example, for 5 models and 4 API keys, I have to specify the same (slightly different) config entry 20 times 😞
 
-To solve this issue, this software will take a list of models (and their details), and a list of API keys for each defined provider, and create a valid LiteLLM config file (in `output/config.yaml`) with config entries for all possible model and API key combinations/permutations.
+To solve this issue, for each defined provider, this tool will take a list of models (and their details) and a list of API keys, and create a valid LiteLLM config file (in `output/config.yaml`) with config entries for all possible model and API key combinations/permutations.
 
 ## **Running**
 
