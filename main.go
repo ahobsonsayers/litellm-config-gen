@@ -2,6 +2,7 @@ package main
 
 import (
 	_ "embed"
+	"errors"
 	"fmt"
 	"log"
 	"os"
@@ -30,30 +31,29 @@ type Model struct {
 	TPM  int    `yaml:"tpm"`
 }
 
-func main() {
-	// Try to read input.yaml first, then input.yml
-	var data []byte
-	var err error
-	
-	// Try input.yaml first
-	data, err = os.ReadFile("input.yaml")
-	if err != nil {
-		if os.IsNotExist(err) {
-			// Try input.yml if input.yaml doesn't exist
-			data, err = os.ReadFile("input.yml")
-			if err != nil {
-				if os.IsNotExist(err) {
-					log.Fatal("Neither input.yaml nor input.yml found. Please create one with the required structure.")
-				}
-				log.Fatal(err)
-			}
-		} else {
-			log.Fatal(err)
+func readInputFile() ([]byte, error) {
+	inputFiles := []string{"input.yaml", "input.yml"}
+	for _, inputFile := range inputFiles {
+		data, err := os.ReadFile(inputFile)
+		if err == nil {
+			return data, nil
+		}
+		if !os.IsNotExist(err) {
+			return nil, err
 		}
 	}
 
+	return nil, errors.New("input.yaml/input.yml not found. Please create one with the required structure")
+}
+
+func main() {
+	inputData, err := readInputFile()
+	if err != nil {
+		log.Fatal(err)
+	}
+
 	var config Config
-	err = yaml.Unmarshal(data, &config)
+	err = yaml.Unmarshal(inputData, &config)
 	if err != nil {
 		log.Fatal(err)
 	}
