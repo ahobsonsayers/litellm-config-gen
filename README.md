@@ -40,8 +40,8 @@ providers:
         tpm: 60000 # tokens per minute
       - id: my-model-2
         name: My Model 2
-        rpm: 10
-        tpm: 60000
+        rpm: 30
+        tpm: 120000
     api-keys:
       - api-key-1
       - api-key-2
@@ -71,8 +71,8 @@ model_list:
     litellm_params:
       model: provider-name/My Model 2
       api_key: api-key-1
-      rpm: 10
-      tpm: 60000
+      rpm: 30
+      tpm: 120000
 
   # ---------------------------------------------------------
 
@@ -87,6 +87,6 @@ model_list:
     litellm_params:
       model: provider-name/My Model 2
       api_key: api-key-2
-      rpm: 10
-      tpm: 60000
+      rpm: 30
+      tpm: 120000
 ```
